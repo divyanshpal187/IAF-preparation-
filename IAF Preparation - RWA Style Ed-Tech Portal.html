@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAF Preparation - India's Trusted Air Force Exam Prep Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0b1b3a',
+                        navyLight: '#162d59',
+                        rwaOrange: '#f97316',
+                        rwaOrangeHover: '#ea580c',
+                        rwaRed: '#ef4444',
+                        darkBg: '#0f172a',
+                        darkCard: '#1e293b',
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hide scrollbars cleanly for horizontal carousels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth modal animation */
+        .modal-enter {
+            animation: modalFadeIn 0.22s ease-out;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        /* Slide fade for hero carousel */
+        .slide-active {
+            opacity: 1;
+            z-index: 10;
+            pointer-events: auto;
+        }
+        .slide-inactive {
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-darkBg dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container (No alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+    <!-- ==========================================
+         1. STICKY TOP NAVIGATION BAR
+    =========================================== -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-darkCard/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18 gap-3 sm:gap-6">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-navy dark:bg-rwaOrange text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-jet-fighter-up text-lg"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-base sm:text-lg font-extrabold tracking-tight text-navy dark:text-white">IAF Preparation</span>
+                        <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-wider text-rwaOrange">Agniveer Vayu • X & Y</span>
+                    </div>
+                </a>
+
+                <!-- Live Search Bar -->
+                <div class="flex-1 max-w-xl hidden md:block">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="global-search" oninput="handleSearch(this.value)"
+                            placeholder="Search courses, test series and notes..."
+                            class="w-full pl-10 pr-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-rwaOrange focus:bg-white dark:focus:bg-slate-800 transition">
+                    </div>
+                </div>
+
+                <!-- Right Actions: Dark Mode Toggle & Sign In -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <button onclick="toggleDarkMode()" id="theme-toggle" aria-label="Toggle Dark Mode"
+                        class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:inline"></i>
+                    </button>
+
+                    <button onclick="openModal('auth-modal')"
+                        class="px-4 sm:px-5 py-2 rounded-full bg-rwaOrange hover:bg-rwaOrangeHover text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-2">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Sign In / Sign Up</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 md:hidden">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="mobile-search" oninput="handleSearch(this.value)"
+                        placeholder="Search courses, test series and notes..."
+                        class="w-full pl-10 pr-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-rwaOrange">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- ==========================================
+             2. HERO BANNER CAROUSEL
+        =========================================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+            <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg bg-navy h-64 sm:h-80 md:h-96 group">
+                
+                <!-- Slide 1 -->
+                <div class="hero-slide slide-active absolute inset-0 transition-opacity duration-700 bg-gradient-to-r from-[#0b1b3a] via-[#132c5e] to-[#1e3a8a] flex items-center">
+                    <div class="px-6 sm:px-12 md:px-16 max-w-2xl relative z-10 text-white">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rwaOrange text-white text-xs font-bold uppercase tracking-wider mb-3 shadow">
+                            <i class="fa-solid fa-fire"></i> New Intake Batch
+                        </span>
+                        <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+                            Agniveervayu Intake 02/2027 Preparation
+                        </h1>
+                        <p class="mt-2 sm:mt-3 text-slate-200 text-xs sm:text-base max-w-lg">
+                            X & Y Group (RAGA, English, Physics, Technical Maths) की पूरी तैयारी अब India's Top Defence Educators के साथ।
+                        </p>
+                        <div class="mt-5 flex flex-wrap gap-3">
+                            <a href="#featured-batches" class="px-5 py-2.5 rounded-xl bg-rwaOrange hover:bg-rwaOrangeHover text-white font-bold text-sm shadow-lg transition">
+                                Explore Batches
+                            </a>
+                            <button onclick="openQuizModal()" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur border border-white/25 text-white font-semibold text-sm transition">
+                                Free Demo Test
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex absolute right-10 bottom-0 top-0 items-center opacity-15 pointer-events-none">
+                        <i class="fa-solid fa-jet-fighter-up text-[220px] text-white transform -rotate-12"></i>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="hero-slide slide-inactive absolute inset-0 transition-opacity duration-700 bg-gradient-to-r from-[#7c2d12] via-[#c2410c] to-[#f97316] flex items-center">
+                    <div class="px-6 sm:px-12 md:px-16 max-w-2xl relative z-10 text-white">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-rwaOrange text-xs font-bold uppercase tracking-wider mb-3 shadow">
+                            <i class="fa-solid fa-trophy"></i> All-India Ranking
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+                            Free Weekly Mock Tests - RAGA & English
+                        </h2>
+                        <p class="mt-2 sm:mt-3 text-orange-50 text-xs sm:text-base max-w-lg">
+                            हर रविवार लाइव CBT मॉक टेस्ट! असली परीक्षा जैसा अनुभव, टाइमर और तुरंत स्कोर कार्ड।
+                        </p>
+                        <div class="mt-5 flex flex-wrap gap-3">
+                            <button onclick="openQuizModal()" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navyLight text-white font-bold text-sm shadow-lg transition">
+                                Attempt Free Test
+                            </button>
+                            <button onclick="openModal('calculator-modal')" class="px-5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-semibold text-sm transition">
+                                Score Calculator
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex absolute right-12 bottom-0 top-0 items-center opacity-15 pointer-events-none">
+                        <i class="fa-solid fa-clipboard-check text-[200px] text-white"></i>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="hero-slide slide-inactive absolute inset-0 transition-opacity duration-700 bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f766e] flex items-center">
+                    <div class="px-6 sm:px-12 md:px-16 max-w-2xl relative z-10 text-white">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400 text-navy text-xs font-bold uppercase tracking-wider mb-3 shadow">
+                            <i class="fa-solid fa-file-pdf"></i> Free & Paid Notes
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+                            Complete Handwritten PDF Class Notes
+                        </h2>
+                        <p class="mt-2 sm:mt-3 text-slate-200 text-xs sm:text-base max-w-lg">
+                            Maths, Reasoning, English, Science और GK के शॉर्ट ट्रिक्स और फॉर्मूला कैप्सूल तुरंत डाउनलोड करें।
+                        </p>
+                        <div class="mt-5 flex flex-wrap gap-3">
+                            <a href="#books-notes" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg transition">
+                                View PDF Notes
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex absolute right-12 bottom-0 top-0 items-center opacity-15 pointer-events-none">
+                        <i class="fa-solid fa-book-open text-[200px] text-white"></i>
+                    </div>
+                </div>
+
+                <!-- Carousel Arrows -->
+                <button onclick="prevSlide()" aria-label="Previous Slide" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                </button>
+                <button onclick="nextSlide()" aria-label="Next Slide" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+
+                <!-- Carousel Dots -->
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+                    <button onclick="goToSlide(0)" class="carousel-dot w-6 h-2 rounded-full bg-rwaOrange transition-all"></button>
+                    <button onclick="goToSlide(1)" class="carousel-dot w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-all"></button>
+                    <button onclick="goToSlide(2)" class="carousel-dot w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-all"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. BROWSE CATEGORIES ICON GRID (RWA Style)
+        =========================================== -->
+        <section id="browse-categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy dark:text-white flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-rwaOrange rounded-full"></span>
+                        Browse Categories
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">अपनी ज़रूरत के अनुसार तुरंत सेक्शन चुनें</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-5 gap-3 sm:gap-4" id="categories-grid">
+                <!-- Populated cleanly via JS -->
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. FEATURED BATCHES / COURSES SECTION
+        =========================================== -->
+        <section id="featured-batches" class="bg-white dark:bg-darkCard/50 py-10 sm:py-12 border-y border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy dark:text-white flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-rwaOrange rounded-full"></span>
+                            Featured Batches & Courses
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">IAF Agniveer Vayu & Defence Exams के लिए सबसे लोकप्रिय बैच</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="batch-filters">
+                        <button onclick="filterBatches('all', this)" class="batch-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy text-white dark:bg-rwaOrange transition">All</button>
+                        <button onclick="filterBatches('live', this)" class="batch-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 transition">Live</button>
+                        <button onclick="filterBatches('free', this)" class="batch-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 transition">Free</button>
+                        <button onclick="filterBatches('notes', this)" class="batch-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 transition">Notes</button>
+                    </div>
+                </div>
+
+                <div id="batches-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. EXPLORE BOOKS & PDF CLASS NOTES SECTION
+        =========================================== -->
+        <section id="books-notes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy dark:text-white flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-rwaOrange rounded-full"></span>
+                        Explore Books & PDF Class Notes
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">हस्तलिखित नोट्स, कैप्सूल और फॉर्मूला शीट्स</p>
+                </div>
+                <button onclick="openModal('create-test-modal')" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-bold text-rwaOrange hover:underline">
+                    <i class="fa-solid fa-plus-circle"></i> Add Custom Test Questions
+                </button>
+            </div>
+
+            <div class="flex gap-4 overflow-x-auto pb-4 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible" id="books-grid">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. "GET IN TOUCH WITH US" CONTACT SECTION
+        =========================================== -->
+        <section id="contact" class="bg-white dark:bg-darkCard/50 py-12 border-t border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Left Info Column -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-rwaOrange">Support & Helpdesk</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy dark:text-white mt-1">Get in Touch with Us</h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+                                बैच, मॉक टेस्ट या PDF नोट्स से जुड़ा कोई भी सवाल हो, हमारी टीम आपकी मदद के लिए तैयार है।
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                <div class="w-11 h-11 rounded-xl bg-rwaOrange/15 text-rwaOrange flex items-center justify-center shrink-0 text-lg">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Helpline Number</p>
+                                    <p class="font-bold text-navy dark:text-white text-base">+91 98184 89147</p>
+                                    <p class="text-xs text-slate-500">Mon - Sat (9:00 AM to 6:00 PM)</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                <div class="w-11 h-11 rounded-xl bg-navy/10 dark:bg-sky-500/20 text-navy dark:text-sky-400 flex items-center justify-center shrink-0 text-lg">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Email Support</p>
+                                    <p class="font-bold text-navy dark:text-white text-base">support@iafpreparation.in</p>
+                                    <p class="text-xs text-slate-500">24 घंटे के भीतर जवाब</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Contact Form -->
+                    <div class="lg:col-span-7">
+                        <form onsubmit="handleContactForm(event)" class="bg-slate-50 dark:bg-darkCard p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Full Name *</label>
+                                    <input type="text" required placeholder="आपका नाम" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-rwaOrange focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Phone Number *</label>
+                                    <input type="tel" required placeholder="10-digit mobile number" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-rwaOrange focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Email Address *</label>
+                                <input type="email" required placeholder="example@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-rwaOrange focus:outline-none">
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Message *</label>
+                                    <span id="char-counter" class="text-xs font-semibold text-slate-500">0/120</span>
+                                </div>
+                                <textarea id="contact-msg" rows="3" maxlength="120" required oninput="updateCharCount(this)"
+                                    placeholder="अपना प्रश्न या संदेश यहाँ लिखें (अधिकतम 120 अक्षर)..."
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-rwaOrange focus:outline-none resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl bg-rwaOrange hover:bg-rwaOrangeHover text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         8. FOOTER (RWA Style)
+    =========================================== -->
+    <footer class="bg-navy text-slate-300 pt-12 pb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+                
+                <!-- Brand & Socials -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-rwaOrange text-white flex items-center justify-center">
+                            <i class="fa-solid fa-jet-fighter-up text-lg"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">IAF Preparation</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        भारतीय वायु सेना (Agniveer Vayu X & Y Group) की परीक्षा के लिए समर्पित आधुनिक डिजिटल तैयारी मंच।
+                    </p>
+                    <div>
+                        <p class="text-xs font-bold text-white mb-2 uppercase tracking-wider">Follow Us</p>
+                        <div class="flex items-center gap-2.5">
+                            <a href="#" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-rwaOrange text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-rwaOrange text-white flex items-center justify-center transition"><i class="fa-brands fa-telegram"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-rwaOrange text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-rwaOrange text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">Quick Links</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#featured-batches" class="hover:text-rwaOrange transition">Paid & Live Batches</a></li>
+                        <li><button onclick="openQuizModal()" class="hover:text-rwaOrange transition">Free Weekly Mock Test</button></li>
+                        <li><a href="#books-notes" class="hover:text-rwaOrange transition">PDF Class Notes</a></li>
+                        <li><button onclick="openModal('create-test-modal')" class="hover:text-rwaOrange transition">Create Custom Test</button></li>
+                        <li><button onclick="openModal('calculator-modal')" class="hover:text-rwaOrange transition">Score & Rank Calculator</button></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h3 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">Legal</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#" class="hover:text-rwaOrange transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-rwaOrange transition">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-rwaOrange transition">Refund & Cancellation</a></li>
+                        <li><a href="#contact" class="hover:text-rwaOrange transition">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Download App Badges -->
+                <div>
+                    <h3 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">Download App</h3>
+                    <div class="space-y-2.5">
+                        <a href="#" onclick="showToast('Android App link coming soon!')" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 transition">
+                            <i class="fa-brands fa-google-play text-2xl text-emerald-400"></i>
+                            <div class="leading-tight">
+                                <span class="block text-[10px] text-slate-300">GET IT ON</span>
+                                <span class="block text-sm font-bold text-white">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="showToast('iOS App link coming soon!')" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 transition">
+                            <i class="fa-brands fa-apple text-2xl text-white"></i>
+                            <div class="leading-tight">
+                                <span class="block text-[10px] text-slate-300">Download on the</span>
+                                <span class="block text-sm font-bold text-white">App Store</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="showToast('Windows Desktop App coming soon!')" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 transition">
+                            <i class="fa-brands fa-windows text-2xl text-sky-400"></i>
+                            <div class="leading-tight">
+                                <span class="block text-[10px] text-slate-300">Available for</span>
+                                <span class="block text-sm font-bold text-white">Windows PC</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <p>© IAF Preparation. All rights reserved.</p>
+                <p>Made with ❤️ for Indian Air Force Aspirants • Jai Hind 🇮🇳</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MODALS (Auth, Quiz CBT, Create Test, Calculator, Preview)
+    =========================================== -->
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="modal-enter bg-white dark:bg-darkCard rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-slate-200 dark:border-slate-700">
+            <button onclick="closeModal('auth-modal')" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-navy dark:bg-rwaOrange text-white flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-navy dark:text-white">Welcome to IAF Preparation</h3>
+                <p class="text-xs text-slate-500 mt-1">Sign in to save your mock test scores & notes</p>
+            </div>
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1">Mobile Number / Email</label>
+                    <input type="text" required placeholder="Enter mobile or email" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-rwaOrange focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">Password</label>
+                    <input type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-rwaOrange focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-rwaOrange hover:bg-rwaOrangeHover text-white font-bold text-sm transition">
+                    Sign In / Continue
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Interactive CBT Quiz / Mock Test Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4">
+        <div class="modal-enter bg-white dark:bg-darkCard rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <!-- Quiz Header -->
+            <div class="px-5 py-4 bg-navy text-white flex items-center justify-between gap-3 shrink-0">
+                <div>
+                    <h3 class="font-bold text-base sm:text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-code text-rwaOrange"></i>
+                        IAF Live CBT Mock Test
+                    </h3>
+                    <p class="text-[11px] text-slate-300">Agniveervayu X & Y Practice Series</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="px-3 py-1.5 rounded-lg bg-white/15 font-mono font-bold text-sm flex items-center gap-1.5 text-amber-300">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="quiz-timer">10:00</span>
+                    </div>
+                    <button onclick="closeQuizModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Body -->
+            <div id="quiz-body" class="p-5 sm:p-6 overflow-y-auto flex-grow">
+                <!-- Dynamic Question or Result View -->
+            </div>
+
+            <!-- Quiz Footer Controls -->
+            <div id="quiz-footer" class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between shrink-0">
+                <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Previous
+                </button>
+                <span id="quiz-progress-text" class="text-xs font-bold text-slate-500">Question 1 / 5</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="nextQuestion()" id="btn-next-q" class="px-4 py-2 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navyLight transition">
+                        Next <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                    <button onclick="submitQuiz()" id="btn-submit-q" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+                        Submit Test
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Test Modal -->
+    <div id="create-test-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="modal-enter bg-white dark:bg-darkCard rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
+            <button onclick="closeModal('create-test-modal')" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-extrabold text-navy dark:text-white flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-circle-plus text-rwaOrange"></i> Create Custom MCQ Test
+            </h3>
+            <p class="text-xs text-slate-500 mb-5">यहाँ जोड़े गए सभी प्रश्न सीधे आपके Live CBT Quiz में जुड़ जाएंगे (LocalStorage में सुरक्षित)।</p>
+
+            <form onsubmit="saveCustomQuestion(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold mb-1">Question *</label>
+                        <textarea id="ct-question" rows="2" required placeholder="यहाँ अपना प्रश्न लिखें..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Subject</label>
+                        <select id="ct-subject" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm">
+                            <option value="Maths">Maths</option>
+                            <option value="Reasoning">Reasoning</option>
+                            <option value="English">English</option>
+                            <option value="GK">GK</option>
+                            <option value="Physics">Physics</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" id="ct-opt0" required placeholder="Option A" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm">
+                    <input type="text" id="ct-opt1" required placeholder="Option B" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm">
+                    <input type="text" id="ct-opt2" required placeholder="Option C" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm">
+                    <input type="text" id="ct-opt3" required placeholder="Option D" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Correct Answer</label>
+                        <select id="ct-ans" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm">
+                            <option value="0">Option A</option>
+                            <option value="1">Option B</option>
+                            <option value="2">Option C</option>
+                            <option value="3">Option D</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Explanation (Optional)</label>
+                        <input type="text" id="ct-exp" placeholder="संक्षिप्त हल या फॉर्मूला" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm">
+                    </div>
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                    <span class="text-xs text-slate-500">Total Questions in Quiz: <strong id="ct-total-count">0</strong></span>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-rwaOrange hover:bg-rwaOrangeHover text-white font-bold text-sm transition">
+                        Save Question to Quiz
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Score & Rank Calculator Modal -->
+    <div id="calculator-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="modal-enter bg-white dark:bg-darkCard rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
+            <button onclick="closeModal('calculator-modal')" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-extrabold text-navy dark:text-white flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-calculator text-rwaOrange"></i> Score & Rank Calculator
+            </h3>
+            <p class="text-xs text-slate-500 mb-5">IAF Agniveer Marking Scheme: +1 Correct, -0.25 Wrong</p>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold mb-1">Exam Group</label>
+                    <select id="calc-group" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm">
+                        <option value="50">Group Y (Other than Science) - 50 Marks</option>
+                        <option value="70">Group X (Science Subjects) - 70 Marks</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Correct Answers (+1)</label>
+                        <input type="number" id="calc-correct" min="0" value="38" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Wrong Answers (-0.25)</label>
+                        <input type="number" id="calc-wrong" min="0" value="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+                    </div>
+                </div>
+                <button onclick="calculateScore()" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navyLight text-white font-bold text-sm transition">
+                    Calculate Score & Expected Rank
+                </button>
+            </div>
+
+            <div id="calc-result" class="mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hidden text-center">
+                <p class="text-xs text-slate-500">Normalized Final Score</p>
+                <p id="calc-score-val" class="text-3xl font-extrabold text-rwaOrange mt-1">36.50 / 50</p>
+                <p id="calc-rank-val" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1">Safe Zone! Expected Rank: Top 12%</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note / Book Preview Modal -->
+    <div id="preview-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="modal-enter bg-white dark:bg-darkCard rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
+            <button onclick="closeModal('preview-modal')" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="preview-content"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT APPLICATION LOGIC
+    =========================================== -->
+    <script>
+        // ------------------------------------------
+        // Toast Notification
+        // ------------------------------------------
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const colors = type === 'success'
+                ? 'bg-navy text-white border-emerald-500'
+                : 'bg-red-600 text-white border-red-300';
+            el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border-l-4 text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${colors}`;
+            el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-exclamation'}"></i><span>${msg}</span>`;
+            container.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+
+        // ------------------------------------------
+        // Dark Mode Toggle (Persisted)
+        // ------------------------------------------
+        function initTheme() {
+            if (localStorage.getItem('iaf_theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        }
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('iaf_theme', isDark ? 'dark' : 'light');
+        }
+
+        // ------------------------------------------
+        // Modal Helpers
+        // ------------------------------------------
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            if (id === 'create-test-modal') {
+                document.getElementById('ct-total-count').textContent = quizQuestions.length;
+            }
+        }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // ------------------------------------------
+        // Hero Banner Carousel
+        // ------------------------------------------
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let slideInterval;
+
+        function goToSlide(index) {
+            currentSlide = (index + slides.length) % slides.length;
+            slides.forEach((s, i) => {
+                s.classList.toggle('slide-active', i === currentSlide);
+                s.classList.toggle('slide-inactive', i !== currentSlide);
+            });
+            dots.forEach((d, i) => {
+                d.className = i === currentSlide
+                    ? 'carousel-dot w-6 h-2 rounded-full bg-rwaOrange transition-all'
+                    : 'carousel-dot w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-all';
+            });
+        }
+        function nextSlide() { goToSlide(currentSlide + 1); }
+        function prevSlide() { goToSlide(currentSlide - 1); }
+        function startCarousel() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        // ------------------------------------------
+        // Data: 15 Browse Categories (RWA Style)
+        // ------------------------------------------
+        const categories = [
+            { name: 'Paid Classes', icon: 'fa-crown', color: 'text-amber-500 bg-amber-50 dark:bg-amber-500/10', action: () => scrollToSection('featured-batches') },
+            { name: 'Live Classes', icon: 'fa-tower-broadcast', color: 'text-red-500 bg-red-50 dark:bg-red-500/10', action: () => { scrollToSection('featured-batches'); filterBatchesByName('live'); } },
+            { name: 'Free Courses', icon: 'fa-gift', color: 'text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10', action: () => { scrollToSection('featured-batches'); filterBatchesByName('free'); } },
+            { name: 'Paid Test Series', icon: 'fa-file-signature', color: 'text-blue-500 bg-blue-50 dark:bg-blue-500/10', action: () => openQuizModal() },
+            { name: 'Free Weekly Test', icon: 'fa-stopwatch', color: 'text-rwaOrange bg-orange-50 dark:bg-orange-500/10', action: () => openQuizModal() },
+            { name: "Previous Years' Papers", icon: 'fa-clock-rotate-left', color: 'text-purple-500 bg-purple-50 dark:bg-purple-500/10', action: () => scrollToSection('books-notes') },
+            { name: 'Books & Notes', icon: 'fa-book', color: 'text-indigo-500 bg-indigo-50 dark:bg-indigo-500/10', action: () => scrollToSection('books-notes') },
+            { name: 'Job Alerts', icon: 'fa-bell', color: 'text-rose-500 bg-rose-50 dark:bg-rose-500/10', action: () => showToast('Agniveervayu Intake 02/2027 Notification soon!') },
+            { name: 'PDF Class Notes', icon: 'fa-file-pdf', color: 'text-red-600 bg-red-50 dark:bg-red-500/10', action: () => scrollToSection('books-notes') },
+            { name: 'Syllabus', icon: 'fa-list-check', color: 'text-teal-500 bg-teal-50 dark:bg-teal-500/10', action: () => showPreview('IAF X & Y Syllabus', 'Maths, Physics, English, Reasoning (RAGA) & General Awareness का पूरा अपडेटेड सिलेबस।') },
+            { name: 'Create Test', icon: 'fa-square-plus', color: 'text-sky-500 bg-sky-50 dark:bg-sky-500/10', action: () => openModal('create-test-modal') },
+            { name: 'Quiz', icon: 'fa-bolt', color: 'text-yellow-500 bg-yellow-50 dark:bg-yellow-500/10', action: () => openQuizModal() },
+            { name: 'Time Table', icon: 'fa-calendar-days', color: 'text-cyan-600 bg-cyan-50 dark:bg-cyan-500/10', action: () => showPreview('Daily Live Class Time Table', '08:00 AM - English\n10:00 AM - Technical Maths\n02:00 PM - Physics\n05:00 PM - RAGA (Reasoning & GK)') },
+            { name: 'New Vacancy', icon: 'fa-bullhorn', color: 'text-orange-600 bg-orange-50 dark:bg-orange-500/10', action: () => showToast('Latest Defence Vacancy Alerts updated!') },
+            { name: 'Score & Rank Calculator', icon: 'fa-calculator', color: 'text-navy dark:text-sky-400 bg-slate-100 dark:bg-slate-800', action: () => openModal('calculator-modal') }
+        ];
+
+        function renderCategories() {
+            const grid = document.getElementById('categories-grid');
+            grid.innerHTML = categories.map((c, idx) => `
+                <button onclick="categories[${idx}].action()"
+                    class="flex flex-col items-center justify-center text-center p-3 sm:p-4 rounded-2xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-700/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-rwaOrange transition group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${c.color} flex items-center justify-center text-lg sm:text-xl mb-2.5 group-hover:scale-110 transition">
+                        <i class="fa-solid ${c.icon}"></i>
+                    </div>
+                    <span class="text-[11px] sm:text-xs font-bold text-slate-800 dark:text-slate-200 leading-tight">${c.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ------------------------------------------
+        // Data: Featured Batches / Courses
+        // ------------------------------------------
+        const batches = [
+            {
+                id: 1,
+                title: 'IAF Group Y (RAGA) Complete Batch – Maths, Reasoning & GK',
+                category: 'live',
+                tags: ['Live', 'Group Y'],
+                price: '₹499',
+                oldPrice: '₹1,499',
+                badge: 'BESTSELLER',
+                gradient: 'from-blue-900 to-indigo-700',
+                icon: 'fa-brain'
+            },
+            {
+                id: 2,
+                title: 'IAF English Special Batch – Grammar & Vocab',
+                category: 'live',
+                tags: ['Live', 'Recorded'],
+                price: '₹299',
+                oldPrice: '₹799',
+                badge: 'POPULAR',
+                gradient: 'from-orange-600 to-amber-500',
+                icon: 'fa-language'
+            },
+            {
+                id: 3,
+                title: 'NDA 01/2027 – Foundation Batch',
+                category: 'live',
+                tags: ['Live', 'Foundation'],
+                price: '₹999',
+                oldPrice: '₹2,499',
+                badge: 'NEW',
+                gradient: 'from-slate-900 to-slate-700',
+                icon: 'fa-shield-halved'
+            },
+            {
+                id: 4,
+                title: 'IAF Group X (Physics & Technical Maths)',
+                category: 'live',
+                tags: ['Live', 'Science'],
+                price: '₹599',
+                oldPrice: '₹1,799',
+                badge: 'TOP RATED',
+                gradient: 'from-teal-800 to-emerald-600',
+                icon: 'fa-atom'
+            },
+            {
+                id: 5,
+                title: 'Free Weekly All-India Mock Test Series',
+                category: 'free',
+                tags: ['Free', 'CBT Test'],
+                price: 'FREE',
+                oldPrice: '',
+                badge: 'LIVE SUNDAY',
+                gradient: 'from-red-700 to-rwaOrange',
+                icon: 'fa-trophy'
+            },
+            {
+                id: 6,
+                title: 'Handwritten PDF Class Notes (Polity, History, Geography, Science)',
+                category: 'notes',
+                tags: ['PDF Notes', 'Bilingual'],
+                price: '₹99',
+                oldPrice: '₹299',
+                badge: 'HANDWRITTEN',
+                gradient: 'from-purple-900 to-fuchsia-700',
+                icon: 'fa-file-pdf'
+            }
+        ];
+
+        let activeBatchFilter = 'all';
+        let searchQuery = '';
+
+        function filterBatches(type, btn) {
+            activeBatchFilter = type;
+            document.querySelectorAll('.batch-filter-btn').forEach(b => {
+                b.className = 'batch-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 transition';
+            });
+            if (btn) {
+                btn.className = 'batch-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy text-white dark:bg-rwaOrange transition';
+            }
+            renderBatches();
+        }
+        function filterBatchesByName(type) {
+            activeBatchFilter = type;
+            renderBatches();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            renderBatches();
+            renderBooks();
+        }
+
+        function renderBatches() {
+            const grid = document.getElementById('batches-grid');
+            const filtered = batches.filter(b => {
+                const matchCat = activeBatchFilter === 'all' || b.category === activeBatchFilter;
+                const matchSearch = !searchQuery || b.title.toLowerCase().includes(searchQuery) || b.tags.some(t => t.toLowerCase().includes(searchQuery));
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500">कोई बैच नहीं मिला। दूसरा कीवर्ड खोजें।</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(b => `
+                <article class="bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+                    <div class="h-36 bg-gradient-to-br ${b.gradient} p-4 flex flex-col justify-between relative overflow-hidden">
+                        <i class="fa-solid ${b.icon} text-7xl text-white/15 absolute -right-2 -bottom-2"></i>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="px-2.5 py-0.5 rounded-md bg-white/20 backdrop-blur text-white text-[10px] font-bold tracking-wider">${b.badge}</span>
+                            <div class="flex gap-1.5">
+                                ${b.tags.map(t => `<span class="px-2 py-0.5 rounded bg-black/30 text-white text-[10px] font-semibold">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                        <p class="text-white font-extrabold text-sm leading-snug relative z-10 line-clamp-2">${b.title}</p>
+                    </div>
+                    <div class="p-4 flex flex-col justify-between flex-grow">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-lg font-extrabold ${b.price === 'FREE' ? 'text-emerald-600 dark:text-emerald-400' : 'text-navy dark:text-white'}">${b.price}</span>
+                                ${b.oldPrice ? `<span class="text-xs text-slate-400 line-through ml-1.5">${b.oldPrice}</span>` : ''}
+                            </div>
+                            <span class="text-[11px] font-semibold text-slate-500"><i class="fa-solid fa-star text-amber-400 mr-0.5"></i> 4.9</span>
+                        </div>
+                        <button onclick="${b.category === 'free' ? 'openQuizModal()' : `showPreview('${b.title}', 'इस बैच में Live Classes, Recorded Backups, Handwritten PDF Notes और Weekly Doubt Sessions शामिल हैं।')`}"
+                            class="w-full py-2.5 rounded-xl bg-navy hover:bg-navyLight dark:bg-rwaOrange dark:hover:bg-rwaOrangeHover text-white font-bold text-xs sm:text-sm transition">
+                            ${b.category === 'free' ? 'Start Free Test' : 'View Details'}
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ------------------------------------------
+        // Data: Books & PDF Class Notes
+        // ------------------------------------------
+        const books = [
+            { title: 'Maths Capsule (Short Tricks)', pages: '120 Pages', type: 'PDF Note', color: 'bg-blue-600', icon: 'fa-square-root-variable' },
+            { title: 'Reasoning Capsule (RAGA)', pages: '95 Pages', type: 'PDF Note', color: 'bg-emerald-600', icon: 'fa-puzzle-piece' },
+            { title: 'English Capsule (Grammar + Vocab)', pages: '140 Pages', type: 'PDF Note', color: 'bg-rwaOrange', icon: 'fa-book-atlas' },
+            { title: 'Science & GK Notes (Bilingual)', pages: '180 Pages', type: 'Handwritten', color: 'bg-purple-600', icon: 'fa-flask' }
+        ];
+
+        function renderBooks() {
+            const grid = document.getElementById('books-grid');
+            const filtered = books.filter(b => !searchQuery || b.title.toLowerCase().includes(searchQuery));
+            grid.innerHTML = filtered.map(b => `
+                <div class="min-w-[230px] sm:min-w-0 bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl ${b.color} text-white flex items-center justify-center text-xl mb-3 shadow">
+                            <i class="fa-solid ${b.icon}"></i>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-rwaOrange">${b.type}</span>
+                        <h3 class="font-bold text-navy dark:text-white text-sm mt-1">${b.title}</h3>
+                        <p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-file-lines mr-1"></i> ${b.pages}</p>
+                    </div>
+                    <button onclick="showPreview('${b.title}', 'यह ${b.pages} की हस्तलिखित / डिजिटल रिवीज़न PDF है। परीक्षा से पहले क्विक रिवीज़न के लिए सर्वोत्तम।')"
+                        class="mt-4 w-full py-2 rounded-xl bg-slate-100 hover:bg-rwaOrange hover:text-white dark:bg-slate-800 dark:hover:bg-rwaOrange text-navy dark:text-slate-200 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Download / View
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function showPreview(title, desc) {
+            document.getElementById('preview-content').innerHTML = `
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-11 h-11 rounded-2xl bg-rwaOrange/15 text-rwaOrange flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy dark:text-white">${title}</h3>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed mb-5">${desc}</p>
+                <div class="flex gap-2 justify-end">
+                    <button onclick="closeModal('preview-modal')" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-bold">Close</button>
+                    <button onclick="closeModal('preview-modal'); showToast('Download started!')" class="px-4 py-2 rounded-xl bg-rwaOrange hover:bg-rwaOrangeHover text-white text-xs font-bold">Download PDF</button>
+                </div>
+            `;
+            openModal('preview-modal');
+        }
+
+        // ------------------------------------------
+        // Interactive CBT Quiz & Create Test Tool
+        // ------------------------------------------
+        const defaultQuestions = [
+            {
+                id: 'dq1', subject: 'Maths',
+                text: 'यदि sin θ = 3/5 हो, तो cos θ का मान क्या होगा?',
+                options: ['4/5', '5/4', '3/4', '2/5'],
+                answer: 0,
+                exp: 'cos θ = √(1 - sin²θ) = √(1 - 9/25) = √(16/25) = 4/5.'
+            },
+            {
+                id: 'dq2', subject: 'Reasoning',
+                text: 'श्रृंखला को पूरा करें: 3, 7, 15, 31, 63, ?',
+                options: ['125', '127', '129', '131'],
+                answer: 1,
+                exp: 'पैटर्न है: ×2 + 1। इसलिए 63 × 2 + 1 = 127.'
+            },
+            {
+                id: 'dq3', subject: 'English',
+                text: 'Choose the correctly spelt word:',
+                options: ['Accomodation', 'Accommodation', 'Acommodation', 'Accomoddation'],
+                answer: 1,
+                exp: 'सही स्पेलिंग "Accommodation" है (double c, double m)।'
+            },
+            {
+                id: 'dq4', subject: 'GK',
+                text: 'भारतीय वायु सेना दिवस (Indian Air Force Day) कब मनाया जाता है?',
+                options: ['15 जनवरी', '8 अक्टूबर', '4 दिसंबर', '26 जनवरी'],
+                answer: 1,
+                exp: 'भारतीय वायु सेना की स्थापना 8 अक्टूबर 1932 को हुई थी।'
+            },
+            {
+                id: 'dq5', subject: 'Physics',
+                text: 'विद्युत धारा (Electric Current) का SI मात्रक क्या है?',
+                options: ['Volt', 'Ohm', 'Ampere', 'Watt'],
+                answer: 2,
+                exp: 'विद्युत धारा का SI मात्रक एम्पियर (Ampere) है।'
+            }
+        ];
+
+        let quizQuestions = JSON.parse(localStorage.getItem('iaf_custom_quiz')) || defaultQuestions;
+        let currentQIndex = 0;
+        let quizAnswers = {};
+        let quizTimerInterval;
+        let secondsLeft = 600;
+        let quizSubmitted = false;
+
+        function openQuizModal() {
+            currentQIndex = 0;
+            quizAnswers = {};
+            quizSubmitted = false;
+            secondsLeft = 600;
+            openModal('quiz-modal');
+            renderQuizQuestion();
+            startTimer();
+        }
+
+        function closeQuizModal() {
+            clearInterval(quizTimerInterval);
+            closeModal('quiz-modal');
+        }
+
+        function startTimer() {
+            clearInterval(quizTimerInterval);
+            const timerEl = document.getElementById('quiz-timer');
+            quizTimerInterval = setInterval(() => {
+                if (secondsLeft <= 0) {
+                    clearInterval(quizTimerInterval);
+                    submitQuiz();
+                    return;
+                }
+                secondsLeft--;
+                const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+                const s = String(secondsLeft % 60).padStart(2, '0');
+                timerEl.textContent = `${m}:${s}`;
+            }, 1000);
+        }
+
+        function renderQuizQuestion() {
+            const body = document.getElementById('quiz-body');
+            const footer = document.getElementById('quiz-footer');
+            footer.classList.remove('hidden');
+
+            const q = quizQuestions[currentQIndex];
+            const selected = quizAnswers[currentQIndex];
+
+            body.innerHTML = `
+                <div class="mb-4 flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-rwaOrange/15 text-rwaOrange text-xs font-bold">${q.subject}</span>
+                    <span class="text-xs text-slate-500">Marks: +1 / -0.25</span>
+                </div>
+                <h4 class="text-base sm:text-lg font-bold text-navy dark:text-white mb-5 leading-snug">
+                    Q${currentQIndex + 1}. ${q.text}
+                </h4>
+                <div class="space-y-3">
+                    ${q.options.map((opt, i) => `
+                        <button onclick="selectQuizOption(${i})"
+                            class="w-full text-left px-4 py-3.5 rounded-2xl border-2 text-sm font-medium transition flex items-center gap-3 ${
+                                selected === i
+                                    ? 'border-rwaOrange bg-orange-50 dark:bg-orange-500/15 text-navy dark:text-white font-bold'
+                                    : 'border-slate-200 dark:border-slate-700 hover:border-rwaOrange/50'
+                            }">
+                            <span class="w-7 h-7 rounded-full border border-current flex items-center justify-center text-xs shrink-0 font-bold">${['A','B','C','D'][i]}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('quiz-progress-text').textContent = `Question ${currentQIndex + 1} / ${quizQuestions.length}`;
+            document.getElementById('btn-prev-q').disabled = currentQIndex === 0;
+            const isLast = currentQIndex === quizQuestions.length - 1;
+            document.getElementById('btn-next-q').classList.toggle('hidden', isLast);
+            document.getElementById('btn-submit-q').classList.toggle('hidden', !isLast);
+        }
+
+        function selectQuizOption(idx) {
+            quizAnswers[currentQIndex] = idx;
+            renderQuizQuestion();
+        }
+        function prevQuestion() {
+            if (currentQIndex > 0) { currentQIndex--; renderQuizQuestion(); }
+        }
+        function nextQuestion() {
+            if (currentQIndex < quizQuestions.length - 1) { currentQIndex++; renderQuizQuestion(); }
+        }
+
+        function submitQuiz() {
+            clearInterval(quizTimerInterval);
+            quizSubmitted = true;
+            document.getElementById('quiz-footer').classList.add('hidden');
+
+            let correct = 0, wrong = 0;
+            quizQuestions.forEach((q, i) => {
+                if (quizAnswers[i] === undefined) return;
+                if (quizAnswers[i] === q.answer) correct++;
+                else wrong++;
+            });
+            const score = (correct - wrong * 0.25).toFixed(2);
+
+            const body = document.getElementById('quiz-body');
+            body.innerHTML = `
+                <div class="text-center p-5 rounded-2xl bg-navy text-white mb-6">
+                    <p class="text-xs text-slate-300 uppercase tracking-wider font-bold">Test Submitted</p>
+                    <h3 class="text-3xl font-extrabold text-rwaOrange mt-1">${score} / ${quizQuestions.length}</h3>
+                    <div class="flex justify-center gap-6 mt-3 text-xs font-semibold">
+                        <span class="text-emerald-400">Correct: ${correct}</span>
+                        <span class="text-red-400">Wrong: ${wrong}</span>
+                        <span class="text-slate-300">Skipped: ${quizQuestions.length - correct - wrong}</span>
+                    </div>
+                </div>
+                <h4 class="font-bold text-sm text-navy dark:text-white mb-3">Answer Review:</h4>
+                <div class="space-y-3">
+                    ${quizQuestions.map((q, i) => {
+                        const ua = quizAnswers[i];
+                        const isRight = ua === q.answer;
+                        return `
+                            <div class="p-3.5 rounded-xl border ${isRight ? 'border-emerald-300 bg-emerald-50/50 dark:bg-emerald-900/10' : 'border-slate-200 dark:border-slate-700'} text-xs">
+                                <p class="font-bold text-navy dark:text-white mb-1">Q${i+1}. ${q.text}</p>
+                                <p class="text-emerald-700 dark:text-emerald-400 font-semibold">Correct: ${q.options[q.answer]}</p>
+                                ${ua !== undefined && !isRight ? `<p class="text-red-600 dark:text-red-400">Your Answer: ${q.options[ua]}</p>` : ''}
+                                <p class="text-slate-500 mt-1"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> ${q.exp}</p>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+                <div class="mt-5 text-center">
+                    <button onclick="openQuizModal()" class="px-5 py-2.5 rounded-xl bg-rwaOrange text-white font-bold text-sm">Retake Test</button>
+                </div>
+            `;
+        }
+
+        function saveCustomQuestion(e) {
+            e.preventDefault();
+            const q = {
+                id: 'cq_' + Date.now(),
+                subject: document.getElementById('ct-subject').value,
+                text: document.getElementById('ct-question').value.trim(),
+                options: [
+                    document.getElementById('ct-opt0').value.trim(),
+                    document.getElementById('ct-opt1').value.trim(),
+                    document.getElementById('ct-opt2').value.trim(),
+                    document.getElementById('ct-opt3').value.trim()
+                ],
+                answer: parseInt(document.getElementById('ct-ans').value, 10),
+                exp: document.getElementById('ct-exp').value.trim() || 'कस्टम प्रश्न।'
+            };
+            quizQuestions.push(q);
+            localStorage.setItem('iaf_custom_quiz', JSON.stringify(quizQuestions));
+            document.getElementById('ct-total-count').textContent = quizQuestions.length;
+            e.target.reset();
+            showToast('Custom Question added to Quiz!');
+        }
+
+        // ------------------------------------------
+        // Score & Rank Calculator
+        // ------------------------------------------
+        function calculateScore() {
+            const total = parseInt(document.getElementById('calc-group').value, 10);
+            const c = Math.max(0, parseInt(document.getElementById('calc-correct').value || 0, 10));
+            const w = Math.max(0, parseInt(document.getElementById('calc-wrong').value || 0, 10));
+            const finalScore = Math.max(0, (c - w * 0.25)).toFixed(2);
+            const pct = (finalScore / total) * 100;
+
+            let msg = 'Keep Practicing! Focus on accuracy.';
+            if (pct >= 72) msg = 'Safe Zone! Expected Rank: Top 10%';
+            else if (pct >= 58) msg = 'Good Chance! Expected Rank: Top 25%';
+
+            document.getElementById('calc-score-val').textContent = `${finalScore} / ${total}`;
+            document.getElementById('calc-rank-val').textContent = msg;
+            document.getElementById('calc-result').classList.remove('hidden');
+        }
+
+        // ------------------------------------------
+        // Contact Form & Auth Handlers
+        // ------------------------------------------
+        function updateCharCount(el) {
+            document.getElementById('char-counter').textContent = `${el.value.length}/120`;
+        }
+        function handleContactForm(e) {
+            e.preventDefault();
+            e.target.reset();
+            document.getElementById('char-counter').textContent = '0/120';
+            showToast('संदेश सफलतापूर्वक भेज दिया गया! हमारी टीम जल्द संपर्क करेगी।');
+        }
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            closeModal('auth-modal');
+            showToast('Welcome back! Successfully signed in.');
+        }
+
+        // Init App
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderCategories();
+            renderBatches();
+            renderBooks();
+            startCarousel();
+        });
+    </script>
+</body>
+</html>
